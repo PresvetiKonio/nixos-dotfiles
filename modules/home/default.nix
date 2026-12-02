@@ -10,6 +10,7 @@
     ./defaults.nix
     ./sway.nix
     ./taildrop.nix
+    ./haskell.nix
   ];
 
   home = {
