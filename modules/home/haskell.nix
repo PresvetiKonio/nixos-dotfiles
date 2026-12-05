@@ -5,5 +5,6 @@
     ghc
     cabal-install
     haskell-language-server
+    hlint
   ];
 }

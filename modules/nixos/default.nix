@@ -13,5 +13,6 @@
     ./owly.nix
     ./flatpack.nix
     ./plasma.nix
+    ./bluetooth.nix
   ];
 }
