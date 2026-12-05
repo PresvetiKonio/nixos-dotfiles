@@ -10,7 +10,6 @@
     ./gaming.nix
     ./users.nix
     ./net-merge.nix
-    ./owly.nix
     ./flatpack.nix
     ./plasma.nix
     ./bluetooth.nix
