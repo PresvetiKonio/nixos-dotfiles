@@ -61,6 +61,7 @@ in
     jellyfin-desktop
     moonlight-qt
     vesktop
+    beeper
     #sideband
     qbittorrent
     onlyoffice-desktopeditors
