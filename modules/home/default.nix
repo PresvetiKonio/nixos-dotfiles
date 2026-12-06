@@ -11,6 +11,7 @@
     ./sway.nix
     ./taildrop.nix
     ./haskell.nix
+    ./opencode.nix
   ];
 
   home = {
