@@ -33,6 +33,6 @@
   };
   home.packages = [
     pkgs.pywal
-    pkgs.pywalfox-native
+    # pywalfox-native is added by programs.pywalfox (pywalfox.nix).
   ];
 }

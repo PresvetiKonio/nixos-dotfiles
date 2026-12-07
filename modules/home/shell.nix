@@ -10,8 +10,7 @@
   # so home-manager must not generate its own .zshrc.
   programs.zsh.enable = false;
   home.packages = with pkgs; [
-    zsh
-    oh-my-zsh
+    # zsh itself comes from users.nix; oh-my-zsh is not sourced anywhere.
     zsh-powerlevel10k
     fzf
   ];

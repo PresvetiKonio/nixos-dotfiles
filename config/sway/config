@@ -2,8 +2,8 @@
 set $mod Mod4
 # set $lock ~/.local/bin/scripts/lock.sh
 set $lock swaylock --image ~/.config/wallpapers/stone.jpg
-set $power ~/.config/rofi/modi/power
-set $wifi ~/.config/rofi/modi/nmcli
+set $power rofi -show power-menu -modi power-menu:~/.local/bin/rofi-power-menu
+set $wifi ~/.local/bin/wifimenu
 set $term kitty
 # set $menu rofi -m $(expr $(swaymsg -t get_tree | jq '.nodes | map([recurse(.nodes[]?, .floating_nodes[]?) | .focused] | any) | index(true)') - 1) -show drun -run-command 'swaymsg exec -- {cmd}'
 set $menu rofi -m $(swaymsg -t get_outputs | jq 'map(select(.active) | .focused) | index(true)') -show drun -run-command 'swaymsg exec -- {cmd}'

@@ -1,0 +1,16 @@
+# Nix build / dev artifacts
+result
+result-*
+.direnv/
+
+# Generated / machine-local state (do not commit)
+config/zsh/.zcompdump*
+config/sway/.nvimlog
+config/sway/scripts/.nvimlog
+config/sway/.generated_settings/
+config/kitty/current-theme.conf
+config/kitty/kitty.conf.bak
+config/rofi/backup-config
+
+# Font archives (extracted OTFs/TTFs are tracked)
+local/fonts/*.zip

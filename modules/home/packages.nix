@@ -1,11 +1,5 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 
-let
-  unstable = import inputs.nixpkgs-unstable {
-    system = pkgs.stdenv.hostPlatform.system;
-    config.allowUnfree = true;
-  };
-in
 {
   home.packages = with pkgs; [
     # CLI / dev
@@ -47,7 +41,6 @@ in
     thunar
     thunar-volman
     thunar-archive-plugin
-    libimobiledevice
     ifuse
 
     # Browsers

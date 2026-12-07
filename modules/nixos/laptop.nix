@@ -26,9 +26,10 @@
     HandlePowerKeyLongPress = "poweroff";
   };
 
-  # Hibernation
-  swapDevices = [ { device = "/dev/nvme0n1p2"; } ];
-  boot.resumeDevice = "/dev/nvme0n1p2";
+  # Hibernation. The swap device itself is declared once in
+  # hardware-configuration.nix; reference it by UUID here so it survives
+  # device reordering.
+  boot.resumeDevice = "/dev/disk/by-uuid/04b3efa8-d576-44af-86e9-3922b7033668";
   systemd.sleep.settings.Sleep.hibernateDelaySec = "1h";
 
   # Let the `video` group change brightness without root.

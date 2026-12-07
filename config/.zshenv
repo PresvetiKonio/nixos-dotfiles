@@ -4,8 +4,8 @@ export TERMINAL="xterm-kitty"
 export BROWSER="librewolf"
 export FILE_MANAGER="dolphin"
 
-# Adds ~/.local/bin and subfolders to $PATH
-export PATH="$PATH:${$(find ~/.local/bin -maxdepth 1 -type d -printf %p:)%%:}"
+# Adds ~/.local/bin to $PATH (no per-shell `find` at startup).
+export PATH="$HOME/.local/bin${PATH:+:$PATH}"
 
 # cleaning up home folder
 export XDG_CONFIG_HOME="$HOME/.config"
@@ -22,6 +22,8 @@ export CARGO_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/cargo"
 export NPM_CONFIG_USERCONFIG=$XDG_CONFIG_HOME/npm/npmrc
 export N_PREFIX="$HOME/.local/bin/n"
 export ZDOTDIR="$HOME/.config/zsh"
+# Keep the completion dump out of the (git-tracked) config dir.
+export ZSH_COMPDUMP="$XDG_CACHE_HOME/zcompdump-${HOST:-$(uname -n)}"
 
 export TERMINFO="$XDG_DATA_HOME"/terminfo
 export TERMINFO_DIRS="$XDG_DATA_HOME"/terminfo:/usr/share/terminfo
@@ -32,7 +34,7 @@ export GNUPGHOME="$XDG_DATA_HOME"/gnupg
 
 export MANPAGER="less -R --use-color -Dd+r -Du+b"
 
-export WINIT_X11_SCALE_FACTOR=1 alacritty
+export WINIT_X11_SCALE_FACTOR=1
 
 # lf icons
 export LF_ICONS="\
