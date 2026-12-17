@@ -8,4 +8,4 @@ for sock in /tmp/kitty-*; do
 done
 
 pywalfox update
-makoctl reload
+swaync-client --reload-css --skip-wait >/dev/null 2>&1 || true

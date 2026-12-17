@@ -30,6 +30,7 @@
         "network",
         "sway/language",
         "battery",
+        "custom/notification",
         "tray"
     ],
     // Modules configuration
@@ -117,6 +118,26 @@
     "tray": {
         "icon-size": 14,
         "spacing": 10
+    },
+    "custom/notification": {
+        "tooltip": true,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󰂚",
+            "none": "󰂜",
+            "dnd-notification": "󰂛",
+            "dnd-none": "󰂛",
+            "inhibited-notification": "󰂚",
+            "inhibited-none": "󰂜",
+            "dnd-inhibited-notification": "󰂛",
+            "dnd-inhibited-none": "󰂛"
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
     },
     "load": {
         "format": " {}"
@@ -224,6 +245,7 @@
         "load",
         "wireplumber",
         "custom/weather",
+        "custom/notification",
         "tray"
     ],
     // Modules configuration
@@ -313,6 +335,26 @@
         "icon-size": 14,
         "spacing": 10
     },
+    "custom/notification": {
+        "tooltip": true,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󰂚",
+            "none": "󰂜",
+            "dnd-notification": "󰂛",
+            "dnd-none": "󰂛",
+            "inhibited-notification": "󰂚",
+            "inhibited-none": "󰂜",
+            "dnd-inhibited-notification": "󰂛",
+            "dnd-inhibited-none": "󰂛"
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
     "load": {
         "format": " {}"
     },
@@ -366,6 +408,7 @@
     ],
     "modules-right": [
         "sway/window",
+        "custom/notification",
         "clock"
     ],
     "sway/workspaces": {

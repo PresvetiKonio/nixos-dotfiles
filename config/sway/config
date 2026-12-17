@@ -77,6 +77,7 @@ exec --no-startup-id nm-applet
 exec --no-startup-id blueman-applet
 exec --no-startup-id net-merge tray
 exec --no-startup-id autotiling-rs
+exec --no-startup-id swaync
 exec --no-startup-id wayneko --layer overlay --follow-pointer false
 #exec --no-startup-id redshift -c ~/.config/redshift/config
 #exec mailspring
@@ -190,8 +191,9 @@ bindsym --to-code $mod+f exec swaymsg -t get_tree | \
   xargs -I{} swaymsg "[con_id={}]" focus
 
 # Notifications
-bindsym Control+Space exec makoctl dismiss
-bindsym Control+Shift+Space exec makoctl dismiss --all
+bindsym Control+Space exec swaync-client -t
+bindsym Control+Shift+Space exec swaync-client -C
+bindsym Control+Alt+Space exec swaync-client -d
 
 # Multimedia
 bindsym --locked XF86AudioRaiseVolume exec changevolume up

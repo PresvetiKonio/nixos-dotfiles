@@ -178,6 +178,7 @@ button:hover {
 #custom-spotify,
 #language,
 #mpris,
+#custom-notification,
 #load {
     padding: 0 10px;
     background-color: @background;

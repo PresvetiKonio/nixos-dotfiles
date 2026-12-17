@@ -26,7 +26,7 @@
     kitty
     waybar
     rofi
-    mako
+    swaynotificationcenter
     slurp
     wl-clipboard
     wayneko

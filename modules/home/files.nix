@@ -20,7 +20,7 @@ in
         "kitty"
         "zsh"
         "wallpapers"
-        "mako"
+        "swaync"
       ]
       (name: {
         source = link name;

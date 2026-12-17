@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Battery notifications using Mako directly via DBus (no notify-send required)
+# Battery notifications using SwayNC directly via DBus (no notify-send required)
 
 export DISPLAY=:0
 export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/1000/bus"
@@ -20,9 +20,9 @@ elif [ "$BATTERY_DISCHARGING" -eq 0 ] && [ -f "$EMPTY_FILE" ]; then
   rm -f "$EMPTY_FILE"
 fi
 
-# Function to send a notification via DBus (Mako-compatible)
+# Function to send a notification via DBus (SwayNC-compatible)
 send_notification() {
-  makoctl dismiss -a >/dev/null 2>&1
+  swaync-client -C >/dev/null 2>&1
 
   summary="$1"
   body="$2"
