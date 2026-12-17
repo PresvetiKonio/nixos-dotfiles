@@ -25,5 +25,6 @@
   environment.systemPackages = with pkgs; [
     gnome-themes-extra
     papirus-icon-theme
+    polkit_gnome
   ];
 }

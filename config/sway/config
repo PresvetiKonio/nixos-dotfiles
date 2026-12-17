@@ -85,7 +85,7 @@ exec spotify
 #exec --no-startup-id nextcloud
 exec --no-startup-id libinput-gestures
 exec --no-startup-id dbus-update-activation-environment --systemd --all
-exec /run/current-system/sw/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+exec /run/current-system/sw/libexec/polkit-gnome-authentication-agent-1
 
 exec_always dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
 
@@ -317,7 +317,7 @@ for_window [app_id="nvim-nixos"] floating enable
 for_window [app_id="nvim-nixos"] resize set 80ppt 80ppt
 for_window [app_id="nvim-nixos"] move position center
 
-bindsym $mod+Shift+n exec kitty --class nvim-nixos sudo -E nvim /etc/nixos/
+bindsym $mod+Shift+n exec kitty --class nvim-nixos sudo -E nvim ~/nixos-dotfiles
 
 for_window [app_id="sysupdate"] floating enable
 for_window [app_id="sysupdate"] resize set 80ppt 80ppt

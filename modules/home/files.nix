@@ -10,19 +10,21 @@ let
 in
 {
   # ~/.config/<name> -> <repo>/config/<name>
-  xdg.configFile = lib.genAttrs [
-    "nvim"
-    "rustfmt"
-    "rofi"
-    "waybar"
-    "kitty"
-    "zsh"
-    "wallpapers"
-    "mako"
-    "vis"
-  ] (name: {
-    source = link name;
-  });
+  xdg.configFile =
+    lib.genAttrs
+      [
+        "nvim"
+        "rustfmt"
+        "rofi"
+        "waybar"
+        "kitty"
+        "zsh"
+        "wallpapers"
+        "mako"
+      ]
+      (name: {
+        source = link name;
+      });
 
   home.file = {
     ".zshenv".source = ../../config/.zshenv;
