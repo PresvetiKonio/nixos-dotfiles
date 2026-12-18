@@ -73,6 +73,8 @@ hide_edge_borders smart
 gaps inner 5
 
 # Autostart
+exec_always --no-startup-id dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+exec --no-startup-id dbus-update-activation-environment --systemd --all
 exec --no-startup-id nm-applet
 exec --no-startup-id blueman-applet
 exec --no-startup-id net-merge tray
@@ -85,10 +87,10 @@ exec spotify
 #exec riot
 #exec --no-startup-id nextcloud
 exec --no-startup-id libinput-gestures
-exec --no-startup-id dbus-update-activation-environment --systemd --all
 exec /run/current-system/sw/libexec/polkit-gnome-authentication-agent-1
 
-exec_always dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+# Reload SwayNC colors when Sway reloads the config (pywal runs `swaymsg reload`).
+exec_always --no-startup-id swaync-client --reload-css --skip-wait
 
 seat seat0 hide_cursor 5000
 

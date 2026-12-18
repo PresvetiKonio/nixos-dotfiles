@@ -10,7 +10,7 @@ sxhkd &
 picom &
 
 # notification daemon
-dunst &
+swaync &
 
 # blue light filter
 redshift &

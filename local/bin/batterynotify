@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Battery notifications using SwayNC directly via DBus (no notify-send required)
+# Battery notifications using libnotify (handled by SwayNC).
 
 export DISPLAY=:0
 export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/1000/bus"
@@ -20,30 +20,15 @@ elif [ "$BATTERY_DISCHARGING" -eq 0 ] && [ -f "$EMPTY_FILE" ]; then
   rm -f "$EMPTY_FILE"
 fi
 
-# Function to send a notification via DBus (SwayNC-compatible)
+# Function to send a notification through SwayNC
 send_notification() {
-  swaync-client -C >/dev/null 2>&1
+  swaync-client -C --skip-wait >/dev/null 2>&1
 
   summary="$1"
   body="$2"
   urgency="${3:-normal}"
 
-  # Map urgency to numerical value
-  case "$urgency" in
-  low) urgency_level=0 ;;
-  normal) urgency_level=1 ;;
-  critical) urgency_level=2 ;;
-  *) urgency_level=1 ;;
-  esac
-
-  # Send notification through org.freedesktop.Notifications
-  gdbus call \
-    --session \
-    --dest org.freedesktop.Notifications \
-    --object-path /org/freedesktop/Notifications \
-    --method org.freedesktop.Notifications.Notify \
-    "battery-notify" 0 "" "$summary" "$body" \
-    [] {} $urgency_level 3000 >/dev/null
+  notify-send -a "battery-notify" -u "$urgency" -t 3000 "$summary" "$body"
 }
 
 # Battery full

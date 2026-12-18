@@ -1,4 +1,4 @@
-@import url("file:///home/vladko/.cache/wal/colors-waybar.css");
+@import url("file:///home/vladko/.cache/wal/colors.css");
 
 * {
     font-family: "Comic Code", monospace;
@@ -6,47 +6,57 @@
 }
 
 :root {
-    --cc-bg: alpha(@background, 0.97);
-    --noti-border-color: alpha(@foreground, 0.16);
-    --noti-bg-darker: alpha(@background, 0.98);
-    --noti-bg-hover: alpha(@color4, 0.24);
-    --noti-bg-focus: alpha(@color4, 0.34);
-    --noti-close-bg: alpha(@foreground, 0.10);
-    --noti-close-bg-hover: alpha(@foreground, 0.18);
-    --text-color: @foreground;
-    --text-color-disabled: alpha(@foreground, 0.50);
-    --bg-selected: @color4;
+    --cc-bg: alpha(var(--background), 0.97);
+    --noti-border-color: alpha(var(--foreground), 0.16);
+    --noti-bg-darker: alpha(var(--background), 0.98);
+    --noti-bg-hover: alpha(var(--color4), 0.24);
+    --noti-bg-focus: alpha(var(--color4), 0.34);
+    --noti-close-bg: alpha(var(--foreground), 0.10);
+    --noti-close-bg-hover: alpha(var(--foreground), 0.18);
+    --text-color: var(--foreground);
+    --text-color-disabled: alpha(var(--foreground), 0.50);
+    --bg-selected: var(--color4);
     --notification-icon-size: 56px;
     --notification-app-icon-size: 18px;
     --notification-group-icon-size: 28px;
     --border: 1px solid var(--noti-border-color);
     --border-radius: 8px;
-    --notification-shadow: 0 1px 3px 1px alpha(@background, 0.75);
+    --notification-shadow: 0 1px 3px 1px alpha(var(--background), 0.75);
     --font-size-body: 14px;
     --font-size-summary: 15px;
+
+    /* Disable all animations and transitions. */
+    --hover-tranistion: none;
+    --group-collapse-tranistion: none;
+    --hover-transition: none;
+    --group-collapse-transition: none;
+}
+
+.notification-group {
+    transition: none;
 }
 
 /* The stock theme builds these from comma-separated RGB values. */
 .notification-row .notification-background .notification {
-    background-color: alpha(@background, 0.96);
+    background-color: alpha(var(--background), 0.96);
 }
 
 .notification-row .notification-background .notification .notification-content .inline-reply .inline-reply-button {
-    background-color: alpha(@background, 0.96);
+    background-color: alpha(var(--background), 0.96);
 }
 
 .notification-group.collapsed .notification-row .notification {
-    background-color: alpha(@background, 1);
+    background-color: alpha(var(--background), 1);
 }
 
 .control-center {
-    background-color: alpha(@background, 0.97);
+    background-color: alpha(var(--background), 0.97);
     border: 1px solid var(--noti-border-color);
 }
 
 .control-center .control-center-list .notification .notification-default-action:hover,
 .control-center .control-center-list .notification .notification-action:hover {
-    background-color: alpha(@color4, 0.24);
+    background-color: alpha(var(--color4), 0.24);
 }
 
 /* Keep the close button readable against the pywal background. */
